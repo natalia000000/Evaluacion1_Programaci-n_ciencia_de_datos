@@ -1,4 +1,18 @@
-# Here you can define all your datasets by using simple YAML syntax.
-#
-# Documentation for this file format can be found in "The Data Catalog"
-# Link: https://docs.kedro.org/en/stable/catalog-data/introduction/#data-catalog
+# --- CONSULTAS ---
+consultas_raw:
+  type: pandas.CSVDataset
+  filepath: data/01_raw/consultas.csv
+
+consultas_limpias:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/consultas_limpias.csv
+
+# --- MEDICAMENTOS (PRESCRIPCIONES) ---
+# Aquí usamos 'medicamentos_raw' para que coincida con tu pipeline
+medicamentos_raw:
+  type: pandas.CSVDataset
+  filepath: data/01_raw/medicamentos.csv
+
+medicamentos_limpios:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/medicamentos_limpios.csv

@@ -5,12 +5,11 @@ from kedro.framework.project import find_pipelines
 from kedro.pipeline import Pipeline
 
 
-def register_pipelines() -> dict[str, Pipeline]:
-    """Register the project's pipelines.
+from evaluacion1.pipelines import limpieza_medicamentos as lm
 
-    Returns:
-        A mapping from pipeline names to ``Pipeline`` objects.
-    """
-    pipelines = find_pipelines(raise_errors=True)
-    pipelines["__default__"] = sum(pipelines.values())
-    return pipelines
+def register_pipelines() -> dict[str, Pipeline]:
+    limpieza_p = lm.create_pipeline()
+    return {
+        "limpieza": limpieza_p,
+        "__default__": limpieza_p
+    }
